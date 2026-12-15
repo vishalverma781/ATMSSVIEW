@@ -62,28 +62,30 @@
   #topbar {
     position: fixed; top: 12px; left: 12px; right: 12px; z-index: 30;
     display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; padding: 8px 14px; flex-wrap: wrap;
+    gap: 8px; padding: 7px 12px; flex-wrap: nowrap;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1 1 auto; }
   .brand-dot {
     width: 10px; height: 10px; border-radius: 50%; background: #10b981;
-    box-shadow: 0 0 10px #10b981;
+    box-shadow: 0 0 10px #10b981; flex-shrink: 0;
   }
-  .brand h1 { font-size: 14px; font-weight: 700; color: #f8fafc; line-height: 1.2; }
-  .brand small { font-size: 11px; color: #94a3b8; display: block; }
+  .brand > div { min-width: 0; }
+  .brand h1 { font-size: 13.5px; font-weight: 700; color: #f8fafc; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand small { font-size: 10.5px; color: #94a3b8; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .toolbar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .toolbar { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; flex-shrink: 0; }
   .btn {
     border: 1px solid rgba(148, 163, 184, 0.28);
     background: rgba(30, 41, 59, 0.78); color: #e2e8f0;
     padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 600;
-    cursor: pointer; transition: all 0.16s ease;
+    cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
   }
+  #topbar .toolbar .btn { padding: 5px 7px; font-size: 10.8px; }
   .btn:hover { background: rgba(51, 65, 85, 0.95); border-color: #38bdf8; color: #fff; }
   .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; box-shadow: 0 0 12px rgba(56, 189, 248, 0.35); }
   .btn.warn.active { background: #b45309; border-color: #fbbf24; }
   .btn.good.active { background: #047857; border-color: #34d399; }
-  .sep { width: 1px; height: 20px; background: rgba(148, 163, 184, 0.25); margin: 0 2px; }
+  .sep { width: 1px; height: 20px; background: rgba(148, 163, 184, 0.25); margin: 0 1px; flex-shrink: 0; }
 
   /* Left Asset Inspector */
   #sidebar {
@@ -201,8 +203,65 @@
   body.hud-hidden #sidebar,
   body.hud-hidden #minimap-box,
   body.hud-hidden #telemetry-card,
+  body.hud-hidden #video-panel,
   body.hud-hidden #bottom-bar { display: none !important; }
   body.hud-hidden #show-ui-btn { display: inline-block; }
+
+  /* Video Tour Player HUD */
+  #video-panel {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 92px; z-index: 27;
+    width: min(560px, calc(100vw - 624px)); min-width: 340px;
+    padding: 10px 14px; display: none;
+  }
+  #video-panel.open { display: block; }
+  .vid-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  .vid-title-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .vid-rec-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #ef4444;
+    box-shadow: 0 0 8px #ef4444; flex-shrink: 0; animation: vidPulse 1.1s infinite;
+  }
+  .vid-rec-dot.paused { background: #f59e0b; box-shadow: none; animation: none; }
+  @keyframes vidPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .vid-title { font-size: 11.5px; font-weight: 700; color: #f8fafc; letter-spacing: 0.3px; white-space: nowrap; }
+  .vid-ch-pill {
+    font-size: 11px; font-family: monospace; font-weight: 700; color: #38bdf8;
+    background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.32);
+    padding: 2px 7px; border-radius: 99px; white-space: nowrap;
+  }
+  .vid-equip-strip {
+    background: rgba(15, 23, 42, 0.76); border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 8px; padding: 6px 9px; margin-bottom: 8px;
+    font-size: 11px; color: #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .vid-eq-main { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+  .vid-eq-badge {
+    font-size: 9.5px; font-weight: 800; padding: 1.5px 6px; border-radius: 99px; color: #0b1220; flex-shrink: 0;
+  }
+  .vid-eq-name { font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vid-eq-live { font-family: monospace; font-size: 10.5px; color: #6ee7b7; white-space: nowrap; }
+  .vid-timeline {
+    position: relative; height: 10px; border-radius: 99px; cursor: pointer;
+    background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(148, 163, 184, 0.28);
+    margin: 6px 0 9px;
+  }
+  .vid-progress {
+    height: 100%; width: 0%; border-radius: 99px; pointer-events: none;
+    background: linear-gradient(90deg, #10b981, #38bdf8);
+  }
+  .vid-pin {
+    position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%;
+    transform: translate(-50%, -50%); border: 1.5px solid #0b1220;
+    cursor: pointer; transition: transform 0.14s ease; z-index: 2;
+  }
+  .vid-pin:hover { transform: translate(-50%, -50%) scale(1.45); }
+  .vid-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .vid-btn-grp { display: flex; align-items: center; gap: 4px; }
+  .vid-speed-btn { min-width: 32px; text-align: center; }
+  .vid-count { font-size: 10.5px; font-family: monospace; color: #94a3b8; }
+
+  @media (max-width: 1120px) {
+    #video-panel { width: calc(100vw - 320px); left: auto; right: 12px; transform: none; min-width: 260px; }
+  }
 
   #bottom-logo-wrap {
     background: rgba(248, 250, 252, 0.95);
@@ -256,6 +315,7 @@
     <button class="btn" data-cam="driver_rhs">Drive RHS</button>
     <button class="btn" data-cam="driver_lhs">Drive LHS</button>
     <button class="btn" data-cam="drone">Drone</button>
+    <button class="btn good" data-cam="video" id="btn-video">&#9654; Video</button>
     <div class="sep"></div>
     <button class="btn active" data-light="day">Day</button>
     <button class="btn" data-light="sunset">Sunset</button>
@@ -303,7 +363,45 @@
   </div>
   <div id="tel-feed" class="tel-feed">LIVE FEED: ACTIVE</div>
   <div id="tel-desc" class="tel-desc"></div>
-  <div class="tel-actions" id="tel-actions"></div>
+  <div id="tel-actions" class="tel-actions"></div>
+</div>
+
+<!-- Corridor Video Tour Player HUD -->
+<div id="video-panel" class="glass">
+  <div class="vid-hdr">
+    <div class="vid-title-wrap">
+      <span id="vid-rec-dot" class="vid-rec-dot"></span>
+      <span class="vid-title">CORRIDOR VIDEO TOUR (254+000 &rarr; 258+000)</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span id="vid-ch-pill" class="vid-ch-pill">CH 254+000 &bull; 0%</span>
+      <button class="tel-close" id="vid-exit" title="Exit Video Tour">&times;</button>
+    </div>
+  </div>
+  <div id="vid-equip-strip" class="vid-equip-strip">
+    <div class="vid-eq-main">
+      <span id="vid-eq-badge" class="vid-eq-badge" style="background:#38bdf8;">START</span>
+      <span id="vid-eq-name" class="vid-eq-name">Starting Corridor Stretch at CH 254+000</span>
+    </div>
+    <span id="vid-eq-live" class="vid-eq-live">ELEV 226.7 m ASL</span>
+  </div>
+  <div id="vid-timeline" class="vid-timeline" title="Click anywhere on stretch to jump in Video Tour">
+    <div id="vid-progress" class="vid-progress"></div>
+  </div>
+  <div class="vid-controls">
+    <div class="vid-btn-grp">
+      <button class="btn active" id="vid-play-btn">&#9208; Pause</button>
+      <button class="btn" id="vid-restart-btn">&#9198; Restart</button>
+    </div>
+    <div class="vid-btn-grp">
+      <span style="font-size:10px;color:#94a3b8;margin-right:2px;">Speed:</span>
+      <button class="btn vid-speed-btn active" data-vspeed="1">1x</button>
+      <button class="btn vid-speed-btn" data-vspeed="2">2x</button>
+      <button class="btn vid-speed-btn" data-vspeed="3">3x</button>
+      <button class="btn vid-speed-btn" data-vspeed="4">4x</button>
+    </div>
+    <span id="vid-count" class="vid-count">Units: 0 / 11</span>
+  </div>
 </div>
 
 <!-- Bottom Elevation Profile & Scrubber -->
@@ -2282,6 +2380,63 @@ function initDigitalTwin() {
     kmzGroup.add(sp);
   });
 
+  // 11B. VIDEO TOUR 3D EQUIPMENT CALLOUT BEACONS (Visible during Video Tour)
+  const videoMarkersGroup = new THREE.Group();
+  videoMarkersGroup.visible = false;
+  scene.add(videoMarkersGroup);
+  const videoMarkerMap = new Map();
+
+  function makeVideoBadgeSprite(topTxt, subTxt, accentHex) {
+    const c = document.createElement('canvas'); c.width = 420; c.height = 112;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(10, 17, 28, 0.90)';
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(4, 4, 412, 104, 14); ctx.fill(); }
+    else ctx.fillRect(4, 4, 412, 104);
+    ctx.strokeStyle = accentHex; ctx.lineWidth = 4;
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(4, 4, 412, 104, 14); ctx.stroke(); }
+    else ctx.strokeRect(4, 4, 412, 104);
+    ctx.fillStyle = accentHex;
+    ctx.fillRect(14, 18, 8, 76);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 25px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(topTxt, 34, 48);
+    ctx.fillStyle = '#93c5fd'; ctx.font = 'bold 20px monospace';
+    ctx.fillText(subTxt, 34, 84);
+    const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    sp.scale.set(9.2, 2.45, 1);
+    sp.renderOrder = 20;
+    return sp;
+  }
+
+  const videoEndpointSprites = [];
+  assets.forEach(a => {
+    if (a.type === 'LANDMARK') {
+      if (a.id === 'START' || a.id === 'END') {
+        const sp = makeVideoBadgeSprite(a.name, `${a.specMini} • ${a.chainage}`, a.color);
+        sp.position.copy(a.worldPos).addScaledVector(UP, 6);
+        videoMarkersGroup.add(sp);
+        videoEndpointSprites.push(sp);
+      }
+      return;
+    }
+    const col = new THREE.Color(a.color);
+    const pillarMat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.42, depthWrite: false });
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.24, 10, 10), pillarMat);
+    pillar.position.copy(a.worldPos).addScaledVector(UP, 4.0);
+
+    const ringMat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.12, 8, 28), ringMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.copy(a.worldPos).addScaledVector(UP, 0.4);
+
+    const sp = makeVideoBadgeSprite(`${a.id} • CH ${a.chainage}`, a.specMini, a.color);
+    const badgeLift = a.type === 'CER' ? 10.5 : 5.5;
+    sp.position.copy(a.worldPos).addScaledVector(UP, badgeLift);
+
+    videoMarkersGroup.add(pillar, ring, sp);
+    videoMarkerMap.set(a.id, { pillar, pillarMat, ring, ringMat, sprite: sp });
+  });
+
   // =========================================================================
   // 12. DETAILED INDIAN HIGHWAY TRAFFIC (Tata Trucks, Buses, Cars, Motorbikes)
   // =========================================================================
@@ -2382,7 +2537,13 @@ function initDigitalTwin() {
     flyDuration: 1.5,
     flyArcMode: true,
     driveOffset: 10,
-    droneOffset: 0
+    droneOffset: 0,
+    videoOffset: 0,
+    videoPlaying: false,
+    videoSpeed: 1,
+    videoBaseSpeed: 40,
+    videoDone: false,
+    videoLastAssetId: null
   };
 
   function getAerialHeroPose() {
@@ -2419,6 +2580,7 @@ function initDigitalTwin() {
 
   // High Overhead Sky-Arc Camera Transition: rises UPWARDS above all mountains/trees and descends cleanly to target
   function flyTo(pos, look, keepBtn, fastGlide) {
+    if (typeof stopVideoTour === 'function') stopVideoTour();
     camState.mode = 'orbit';
     if (!keepBtn) setActiveBtn('data-cam', 'orbit');
 
@@ -2487,7 +2649,10 @@ function initDigitalTwin() {
   });
   window.addEventListener('pointermove', e => {
     if (!dragMode) return;
-    if (camState.mode !== 'orbit') { camState.mode = 'orbit'; setActiveBtn('data-cam', 'orbit'); }
+    if (camState.mode !== 'orbit') {
+      if (camState.mode === 'video' && typeof stopVideoTour === 'function') stopVideoTour();
+      camState.mode = 'orbit'; setActiveBtn('data-cam', 'orbit');
+    }
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
     if (dragMode === 1) {
@@ -2504,7 +2669,10 @@ function initDigitalTwin() {
   dom.addEventListener('wheel', e => {
     e.preventDefault();
     camState.flyActive = false;
-    if (camState.mode !== 'orbit') { camState.mode = 'orbit'; setActiveBtn('data-cam', 'orbit'); }
+    if (camState.mode !== 'orbit') {
+      if (camState.mode === 'video' && typeof stopVideoTour === 'function') stopVideoTour();
+      camState.mode = 'orbit'; setActiveBtn('data-cam', 'orbit');
+    }
     const scale = e.deltaY > 0 ? 1.12 : 0.89;
     camState.desiredSpherical.radius = THREE.MathUtils.clamp(camState.desiredSpherical.radius * scale, 5.0, 2800.0);
   }, { passive: false });
@@ -2743,9 +2911,215 @@ function initDigitalTwin() {
   function setActiveBtn(attr, val) {
     document.querySelectorAll(`[${attr}]`).forEach(b => b.classList.toggle('active', b.getAttribute(attr) === val));
   }
+
+  // Corridor Video Tour Controller (254+000 -> 258+000 with Equipment Spotlight & 1x-4x Speed)
+  const atmsSorted = assets
+    .filter(a => a.type !== 'LANDMARK')
+    .sort((a, b) => a.offsetM - b.offsetM);
+
+  function getActiveVideoEquipment(offsetM) {
+    let best = null, bestDist = Infinity;
+    for (let i = 0; i < atmsSorted.length; i++) {
+      const a = atmsSorted[i];
+      const delta = a.offsetM - offsetM; // positive = ahead, negative = just passed
+      if (delta >= -45 && delta <= 85) {
+        const d = Math.abs(delta);
+        if (d < bestDist) { bestDist = d; best = a; }
+      }
+    }
+    return best;
+  }
+
+  function getVideoCameraPose(offsetM) {
+    const m = Math.max(0, Math.min(4000, offsetM));
+    const camM = m * 0.991; // Finish 36m before 4000m so CH 258+000 end milestone & hills frame cleanly
+    const f = getRoadFrame(camM / 4000);
+    const aheadM = Math.min(4000, camM + 75);
+    const extraM = Math.max(0, camM + 75 - 4000);
+    const fAhead = getRoadFrame(aheadM / 4000);
+    const activeEq = getActiveVideoEquipment(m);
+
+    let latCam = -3.2;
+    let camH = 14.5;
+    const look = fAhead.pos.clone()
+      .addScaledVector(fAhead.flatTan, extraM)
+      .addScaledVector(fAhead.right, 1.5)
+      .add(new THREE.Vector3(0, 4.5, 0));
+
+    if (activeEq) {
+      const dist = activeEq.offsetM - m;
+      // Smooth bell weight peaking when approaching equipment (~25m before)
+      const w = Math.max(0, Math.min(1, 1.0 - Math.abs(dist - 25) / 65));
+      if (activeEq.type === 'CER') {
+        latCam = THREE.MathUtils.lerp(-3.2, 5.5, w);
+        camH = THREE.MathUtils.lerp(14.5, 16.5, w);
+        look.lerp(activeEq.worldPos.clone().add(new THREE.Vector3(0, 2.0, 0)), w * 0.58);
+      } else {
+        const targetLat = activeEq.type === 'PTZ' ? -2.4 : 0.8;
+        latCam = THREE.MathUtils.lerp(-3.2, targetLat, w);
+        look.lerp(activeEq.worldPos.clone().add(new THREE.Vector3(0, 1.0, 0)), w * 0.40);
+      }
+    }
+
+    const pos = f.pos.clone().addScaledVector(f.right, latCam).add(new THREE.Vector3(0, camH, 0));
+    if (distToRoad2D(pos.x, pos.z) > 13.5) {
+      pos.y = Math.max(pos.y, getTerrainHeight(pos.x, pos.z) + 8.0);
+    }
+    return { pos, look, activeEq };
+  }
+
+  function updateVideoHUD() {
+    const m = Math.max(0, Math.min(4000, camState.videoOffset));
+    const pct = Math.round((m / 4000) * 100);
+    document.getElementById('vid-progress').style.width = `${(m / 4000) * 100}%`;
+    document.getElementById('vid-ch-pill').textContent = `CH ${formatCH(m)} • ${pct}%`;
+
+    const passed = atmsSorted.filter(a => m >= a.offsetM - 10).length;
+    document.getElementById('vid-count').textContent = `Units: ${passed} / ${atmsSorted.length}`;
+
+    const playBtn = document.getElementById('vid-play-btn');
+    const recDot = document.getElementById('vid-rec-dot');
+    if (camState.videoDone) {
+      playBtn.innerHTML = '&#8635; Replay';
+      recDot.classList.add('paused');
+    } else if (camState.videoPlaying) {
+      playBtn.innerHTML = '&#9208; Pause';
+      recDot.classList.remove('paused');
+    } else {
+      playBtn.innerHTML = '&#9654; Play';
+      recDot.classList.add('paused');
+    }
+
+    const activeEq = getActiveVideoEquipment(m);
+    const nextEq = atmsSorted.find(a => a.offsetM > m - 5);
+    const badge = document.getElementById('vid-eq-badge');
+    const nameEl = document.getElementById('vid-eq-name');
+    const liveEl = document.getElementById('vid-eq-live');
+
+    if (activeEq) {
+      if (camState.videoLastAssetId !== activeEq.id) {
+        camState.videoLastAssetId = activeEq.id;
+        selectAsset(activeEq.id, false);
+        const row = inspList.querySelector(`.asset-item[data-id="${activeEq.id}"]`);
+        if (row) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+      badge.textContent = activeEq.type;
+      badge.style.background = activeEq.color;
+      const nearby = atmsSorted.find(a => a.id !== activeEq.id && Math.abs(a.offsetM - activeEq.offsetM) <= 20);
+      const nearbyTxt = nearby ? ` (+ ${nearby.id} @ ${nearby.chainage})` : '';
+      nameEl.textContent = `${activeEq.name} (${activeEq.chainage})${nearbyTxt} • ${activeEq.frame.lat.toFixed(4)}, ${activeEq.frame.lon.toFixed(4)}`;
+      liveEl.textContent = `LIVE: ${activeEq.getFeed()}`;
+    } else if (nextEq) {
+      const rem = Math.max(0, Math.round(nextEq.offsetM - m));
+      badge.textContent = `NEXT`;
+      badge.style.background = nextEq.color;
+      nameEl.textContent = `${nextEq.name} (${nextEq.chainage}) in ${rem} m`;
+      liveEl.textContent = nextEq.side;
+    } else {
+      const remEnd = Math.max(0, Math.round(4000 - m));
+      badge.textContent = camState.videoDone ? 'DONE' : 'END';
+      badge.style.background = '#ef4444';
+      nameEl.textContent = camState.videoDone
+        ? 'Stretch Complete: CH 254+000 → 258+000 (4.003 km)'
+        : `Approaching End Point CH 258+000 (${remEnd} m left)`;
+      liveEl.textContent = 'ELEV 343.9 m ASL';
+    }
+  }
+
+  function startVideoTour(startAtM = 0) {
+    camState.flyActive = false;
+    camState.mode = 'video';
+    camState.videoOffset = Math.max(0, Math.min(4000, startAtM));
+    camState.videoPlaying = true;
+    camState.videoDone = false;
+    camState.videoLastAssetId = null;
+    setActiveBtn('data-cam', 'video');
+    videoMarkersGroup.visible = true;
+    document.getElementById('video-panel').classList.add('open');
+
+    const pose = getVideoCameraPose(camState.videoOffset);
+    camera.position.copy(pose.pos);
+    camState.target.copy(pose.look);
+    camState.desiredTarget.copy(pose.look);
+    camera.lookAt(camState.target);
+    updateVideoHUD();
+  }
+
+  function stopVideoTour() {
+    camState.videoPlaying = false;
+    videoMarkersGroup.visible = false;
+    const vp = document.getElementById('video-panel');
+    if (vp) vp.classList.remove('open');
+  }
+
+  // Populate clickable ATMS equipment pins along the Video Tour timeline
+  const vidTimeline = document.getElementById('vid-timeline');
+  atmsSorted.forEach(eq => {
+    const pin = document.createElement('div');
+    pin.className = 'vid-pin';
+    pin.style.left = `${(eq.offsetM / 4000) * 100}%`;
+    pin.style.background = eq.color;
+    pin.title = `${eq.name} • CH ${eq.chainage}`;
+    pin.addEventListener('click', e => {
+      e.stopPropagation();
+      const seekM = Math.max(0, eq.offsetM - 45);
+      camState.videoOffset = seekM;
+      camState.videoDone = false;
+      camState.videoLastAssetId = null;
+      const pose = getVideoCameraPose(seekM);
+      camera.position.copy(pose.pos);
+      camState.target.copy(pose.look);
+      camera.lookAt(camState.target);
+      updateVideoHUD();
+    });
+    vidTimeline.appendChild(pin);
+  });
+
+  vidTimeline.addEventListener('click', e => {
+    const rect = vidTimeline.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    camState.videoOffset = ratio * 4000;
+    camState.videoDone = camState.videoOffset >= 4000;
+    camState.videoLastAssetId = null;
+    const pose = getVideoCameraPose(camState.videoOffset);
+    camera.position.copy(pose.pos);
+    camState.target.copy(pose.look);
+    camera.lookAt(camState.target);
+    updateVideoHUD();
+  });
+
+  document.getElementById('vid-play-btn').addEventListener('click', () => {
+    if (camState.videoDone) {
+      startVideoTour(0);
+    } else {
+      camState.videoPlaying = !camState.videoPlaying;
+      updateVideoHUD();
+    }
+  });
+  document.getElementById('vid-restart-btn').addEventListener('click', () => startVideoTour(0));
+  document.getElementById('vid-exit').addEventListener('click', () => {
+    stopVideoTour();
+    camState.mode = 'orbit';
+    camState.desiredTarget.copy(camState.target);
+    camState.spherical.setFromVector3(camera.position.clone().sub(camState.target));
+    camState.desiredSpherical.copy(camState.spherical);
+    setActiveBtn('data-cam', 'orbit');
+  });
+  document.querySelectorAll('.vid-speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      camState.videoSpeed = Number(btn.dataset.vspeed) || 1;
+      document.querySelectorAll('.vid-speed-btn').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
   document.querySelectorAll('[data-cam]').forEach(btn => {
     btn.addEventListener('click', () => {
       const m = btn.getAttribute('data-cam');
+      if (m === 'video') {
+        startVideoTour(0);
+        return;
+      }
+      stopVideoTour();
       setActiveBtn('data-cam', m);
       camState.flyActive = false;
       if (m === 'aerial') {
@@ -3012,6 +3386,37 @@ function initDigitalTwin() {
       camera.position.copy(f.pos).addScaledVector(f.right, Math.sin(el * 0.24) * 44).addScaledVector(UP, 36);
       camState.target.copy(ahead.pos).addScaledVector(UP, 5);
       camera.lookAt(camState.target);
+    } else if (camState.mode === 'video') {
+      if (camState.videoPlaying) {
+        camState.videoOffset += camState.videoBaseSpeed * camState.videoSpeed * dt;
+        if (camState.videoOffset >= 4000) {
+          camState.videoOffset = 4000;
+          camState.videoPlaying = false;
+          camState.videoDone = true;
+          updateVideoHUD();
+        }
+      }
+      const vp = getVideoCameraPose(camState.videoOffset);
+      const alpha = 1.0 - Math.exp(-6.0 * dt);
+      camera.position.lerp(vp.pos, alpha);
+      camState.target.lerp(vp.look, alpha);
+      camera.lookAt(camState.target);
+
+      const pulse = 1.0 + Math.sin(el * 5.0) * 0.14;
+      videoMarkerMap.forEach((mk, id) => {
+        const isAct = vp.activeEq && vp.activeEq.id === id;
+        const distCam = camera.position.distanceTo(mk.sprite.position);
+        const nearFade = THREE.MathUtils.clamp((distCam - 12.0) / 14.0, 0.0, 1.0);
+        mk.ring.scale.setScalar(isAct ? pulse * 1.28 : 1.0);
+        mk.ringMat.opacity = 0.85 * nearFade;
+        mk.pillarMat.opacity = (isAct ? 0.80 : 0.32) * nearFade;
+        mk.sprite.material.opacity = nearFade;
+        mk.sprite.scale.set(isAct ? 10.4 : 8.6, isAct ? 2.77 : 2.29, 1);
+      });
+      videoEndpointSprites.forEach(sp => {
+        const d = camera.position.distanceTo(sp.position);
+        sp.material.opacity = THREE.MathUtils.clamp((d - 12.0) / 14.0, 0.0, 1.0);
+      });
     } else {
       if (camState.flyActive) {
         camState.flyElapsed += dt;
@@ -3075,7 +3480,7 @@ function initDigitalTwin() {
         const dist = (camState.target.x - d[0]) ** 2 + (camState.target.z - d[2]) ** 2;
         if (dist < bestD) { bestD = dist; bestI = i; }
       }
-      const m = bestI * 50;
+      const m = camState.mode === 'video' ? Math.round(camState.videoOffset) : bestI * 50;
       const meta = interpMeta(m / 4000);
       document.getElementById('hud-ch').textContent = formatCH(m);
       document.getElementById('hud-elev').textContent = `${meta.alt.toFixed(1)} m`;
@@ -3086,6 +3491,7 @@ function initDigitalTwin() {
       if (selectedAsset) {
         document.getElementById('tel-feed').textContent = `LIVE: ${selectedAsset.getFeed()}`;
       }
+      if (camState.mode === 'video') updateVideoHUD();
     }
 
     renderer.render(scene, camera);
